@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "profile": "automatic",
+  "diagnostics": {
+    "dnsProbeHostname": "example.com",
+    "httpsProbeUrl": "https://example.com/",
+    "connectTimeoutMs": 5000,
+    "readTimeoutMs": 5000
+  },
+  "hostLists": {
+    "allow": [],
+    "deny": []
+  },
+  "privacy": {
+    "telemetryEnabled": false,
+    "storeDiagnosticsLocally": true
+  }
+}
