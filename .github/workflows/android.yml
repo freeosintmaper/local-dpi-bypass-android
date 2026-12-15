@@ -16,13 +16,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK, NDK and CMake
+        run: |
+          sdkmanager --install "platforms;android-37" "build-tools;37.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+
+      - name: Download pinned Hev SOCKS5 tunnel AAR
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p app/libs
+          curl --fail --location --retry 3 \
+            https://github.com/heiher/hev-socks5-tunnel/releases/download/2.21.0/hev-socks5-tunnel.aar \
+            --output app/libs/hev-socks5-tunnel.aar
+          echo "1bbdf035cf1185bcff63a3c8396b4949cff8cf385023d3f4d16dff786902ad34  app/libs/hev-socks5-tunnel.aar" | sha256sum --check
 
       - name: Set up Gradle 9.6.0
         uses: gradle/actions/setup-gradle@v4
